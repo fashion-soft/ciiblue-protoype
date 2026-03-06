@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paquete Completo Leonisa – Seguimiento</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a href="#" class="header-back" id="backToOverview" title="Volver al listado" hidden>← Volver</a>
+    <h1>Paquete Completo</h1>
+    <p class="subtitle">Seguimiento y análisis del proceso</p>
+    <div class="header-actions">
+      <label class="btn btn-secondary">
+        Cargar JSON
+        <input type="file" id="importFile" accept=".json" hidden>
+      </label>
+      <button type="button" class="btn btn-primary" id="exportBtn">Guardar JSON</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div id="viewOverview" class="view-overview"></div>
+    <div id="viewCampaign" class="view-campaign" hidden>
+      <div class="campaign-context" id="campaignContext"></div>
+      <section class="kpis" id="kpis"></section>
+      <section class="section">
+        <h2>Tablero por estado</h2>
+        <div class="board" id="board"></div>
+      </section>
+      <section class="section">
+        <h2>Eventos del proceso</h2>
+        <div class="table-wrap">
+          <table class="table" id="eventosTable">
+            <thead>
+              <tr>
+                <th>Campaña</th>
+                <th>Referencia</th>
+                <th>Prenda</th>
+                <th>Estado</th>
+                <th>Proveedor</th>
+                <th>Fecha inicio</th>
+                <th>Fecha fin</th>
+                <th>Días</th>
+                <th>Resultado</th>
+                <th>Motivo bloqueo</th>
+                <th>Observaciones</th>
+              </tr>
+            </thead>
+            <tbody id="eventosBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="detailPanelBackdrop" class="detail-panel-backdrop" hidden aria-hidden="true"></div>
+  <aside id="detailPanel" class="detail-panel" aria-label="Detalle de referencia">
+    <div class="detail-panel-header">
+      <h2 class="detail-panel-title" id="detailPanelTitle">Referencia</h2>
+      <button type="button" class="detail-panel-close" id="detailPanelClose" title="Cerrar">×</button>
+    </div>
+    <div class="detail-panel-body" id="detailPanelBody">
+      <!-- Filled by app.js -->
+    </div>
+    <div class="detail-panel-footer">
+      <button type="button" class="btn btn-primary" id="detailPanelSave">Guardar</button>
+      <button type="button" class="btn btn-secondary" id="detailPanelCloseBtn">Cerrar</button>
+    </div>
+  </aside>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

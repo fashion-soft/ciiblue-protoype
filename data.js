@@ -1,0 +1,192 @@
+/**
+ * Seed data and constants for Paquete Completo Leonisa (v0)
+ * Data format: JSON array of events (eventos_proceso)
+ */
+
+const ESTADOS = ['Proto 1', 'Proto 2', 'Muestra Fotos', 'Paquete Técnico', 'Set de tallas', 'Liberación'];
+const PROVEEDORES = ['Corte', 'Confección', 'Bordado', 'Lavandería', 'Estampación', 'Otros'];
+const RESULTADOS = ['Pendiente', 'Aprobado', 'Ajustes', 'Rehacer'];
+const MOTIVOS_BLOQUEO = ['Tela pendiente', 'Insumos pendientes', 'Aprobación cliente', 'Reproceso', 'Capacidad proveedor', 'Logística', 'Cambio diseño', 'Otro'];
+
+const SEED_EVENTOS = [
+  {
+    id: 'evt-1',
+    marca: 'Leonisa',
+    campana: 'Campaña 18',
+    referencia: 'LEO-001',
+    prenda: 'Brasier',
+    estado: 'Proto 1',
+    proveedor: 'Corte',
+    fecha_inicio: '2026-03-01',
+    fecha_fin: '2026-03-02',
+    dias: 1,
+    resultado: 'Pendiente',
+    motivo_bloqueo: '',
+    observaciones: 'Inicio de proceso'
+  },
+  {
+    id: 'evt-2',
+    marca: 'Leonisa',
+    campana: 'Campaña 18',
+    referencia: 'LEO-001',
+    prenda: 'Brasier',
+    estado: 'Proto 1',
+    proveedor: 'Confección',
+    fecha_inicio: '2026-03-02',
+    fecha_fin: '2026-03-05',
+    dias: 3,
+    resultado: 'Ajustes',
+    motivo_bloqueo: 'Reproceso',
+    observaciones: 'Requiere corrección después de revisión'
+  },
+  {
+    id: 'evt-3',
+    marca: 'Leonisa',
+    campana: 'Campaña 18',
+    referencia: 'LEO-002',
+    prenda: 'Body',
+    estado: 'Proto 2',
+    proveedor: 'Bordado',
+    fecha_inicio: '2026-03-03',
+    fecha_fin: '2026-03-06',
+    dias: 3,
+    resultado: 'Pendiente',
+    motivo_bloqueo: '',
+    observaciones: ''
+  },
+  {
+    id: 'evt-4',
+    marca: 'Leonisa',
+    campana: 'Campaña 18',
+    referencia: 'LEO-003',
+    prenda: 'Pantys',
+    estado: 'Proto 1',
+    proveedor: 'Corte',
+    fecha_inicio: '2026-02-28',
+    fecha_fin: '2026-03-01',
+    dias: 2,
+    resultado: 'Aprobado',
+    motivo_bloqueo: '',
+    observaciones: ''
+  },
+  {
+    id: 'evt-5',
+    marca: 'Leonisa',
+    campana: 'Campaña 18',
+    referencia: 'LEO-003',
+    prenda: 'Pantys',
+    estado: 'Muestra Fotos',
+    proveedor: 'Confección',
+    fecha_inicio: '2026-03-01',
+    fecha_fin: '2026-03-04',
+    dias: 3,
+    resultado: 'Pendiente',
+    motivo_bloqueo: '',
+    observaciones: ''
+  },
+  {
+    id: 'evt-6',
+    marca: 'Leonisa',
+    campana: 'Campaña 18',
+    referencia: 'LEO-004',
+    prenda: 'Brasier',
+    estado: 'Paquete Técnico',
+    proveedor: 'Otros',
+    fecha_inicio: '2026-03-02',
+    fecha_fin: '2026-03-05',
+    dias: 3,
+    resultado: 'Pendiente',
+    motivo_bloqueo: 'Aprobación cliente',
+    observaciones: 'Esperando OK de calidad'
+  },
+  {
+    id: 'evt-7',
+    marca: 'Leonisa',
+    campana: 'Campaña 18',
+    referencia: 'LEO-005',
+    prenda: 'Body',
+    estado: 'Set de tallas',
+    proveedor: 'Confección',
+    fecha_inicio: '2026-03-01',
+    fecha_fin: '2026-03-06',
+    dias: 5,
+    resultado: 'Pendiente',
+    motivo_bloqueo: '',
+    observaciones: ''
+  },
+  {
+    id: 'evt-8',
+    marca: 'Leonisa',
+    campana: 'Campaña 18',
+    referencia: 'LEO-006',
+    prenda: 'Brasier',
+    estado: 'Proto 1',
+    proveedor: 'Corte',
+    fecha_inicio: '2026-02-25',
+    fecha_fin: '2026-02-26',
+    dias: 1,
+    resultado: 'Rehacer',
+    motivo_bloqueo: 'Tela pendiente',
+    observaciones: 'Sin tela en bodega'
+  },
+  {
+    id: 'evt-9',
+    marca: 'Leonisa',
+    campana: 'Campaña 19',
+    referencia: 'LEO-101',
+    prenda: 'Brasier',
+    estado: 'Proto 1',
+    proveedor: 'Corte',
+    fecha_inicio: '2026-03-01',
+    fecha_fin: '2026-03-03',
+    dias: 2,
+    resultado: 'Pendiente',
+    motivo_bloqueo: '',
+    observaciones: ''
+  },
+  {
+    id: 'evt-10',
+    marca: 'Leonisa',
+    campana: 'Campaña 19',
+    referencia: 'LEO-102',
+    prenda: 'Body',
+    estado: 'Proto 1',
+    proveedor: 'Confección',
+    fecha_inicio: '2026-03-02',
+    fecha_fin: '2026-03-04',
+    dias: 2,
+    resultado: 'Pendiente',
+    motivo_bloqueo: '',
+    observaciones: ''
+  },
+  {
+    id: 'evt-11',
+    marca: 'Maison',
+    campana: 'Marzo 2026',
+    referencia: 'MAI-001',
+    prenda: 'Brasier',
+    estado: 'Proto 2',
+    proveedor: 'Bordado',
+    fecha_inicio: '2026-03-01',
+    fecha_fin: '2026-03-05',
+    dias: 4,
+    resultado: 'Pendiente',
+    motivo_bloqueo: '',
+    observaciones: ''
+  },
+  {
+    id: 'evt-12',
+    marca: 'Maison',
+    campana: 'Marzo 2026',
+    referencia: 'MAI-002',
+    prenda: 'Pantys',
+    estado: 'Muestra Fotos',
+    proveedor: 'Confección',
+    fecha_inicio: '2026-03-03',
+    fecha_fin: '2026-03-06',
+    dias: 3,
+    resultado: 'Aprobado',
+    motivo_bloqueo: '',
+    observaciones: ''
+  }
+];
