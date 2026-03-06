@@ -1,21 +1,23 @@
-/* Paquete Completo Leonisa – v0 */
+/* Paquete Completo – Skinned for Ciiblu (ciiblu.com) */
 :root {
-  --blue-dark: #1e3a5f;
-  --blue-mid: #2c5282;
-  --blue-light: #ebf4f8;
-  --gray-bg: #f5f6f8;
-  --gray-border: #e2e8f0;
-  --gray-text: #64748b;
+  /* Ciiblu-inspired: deep blue primary, clean corporate */
+  --blue-dark: #0a2d5c;
+  --blue-mid: #1565a3;
+  --blue-light: #e3f2fd;
+  --gray-bg: #f4f7fa;
+  --gray-border: #dde4ec;
+  --gray-text: #5c6b7a;
   --white: #fff;
-  --green: #2f855a;
+  --green: #2e7d5a;
   --yellow: #b7791f;
-  --red: #c53030;
-  --gray-badge: #94a3b8;
-  --bar-proto1: #6366f1;
-  --bar-proto2: #8b5cf6;
-  --bar-muestra: #a855f7;
-  --bar-paquete: #d946ef;
-  --bar-tallas: #ec4899;
+  --red: #c62828;
+  --gray-badge: #8b9aaa;
+  /* Pipeline bar colors – blue/teal progression */
+  --bar-proto1: #1565a3;
+  --bar-proto2: #1a7bb8;
+  --bar-muestra: #2196c4;
+  --bar-paquete: #26a69a;
+  --bar-tallas: #2bb0a8;
   --bar-liberacion: #22c55e;
 }
 
@@ -25,31 +27,64 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', sans-serif;
   background: var(--gray-bg);
-  color: #1a202c;
+  color: #1a2530;
   line-height: 1.5;
 }
 
 .header {
-  background: var(--blue-dark);
+  background: linear-gradient(135deg, var(--blue-dark) 0%, #0d3b6b 100%);
   color: var(--white);
   padding: 1rem 1.5rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
+  border-bottom: 3px solid var(--blue-mid);
 }
 
+.header-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.header-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  background: #cbd5e1;
+  border-radius: 50%;
+  padding: 10px 18px;
+  box-sizing: content-box;
+}
+.header-logo {
+  height: 36px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+  object-position: center;
+  vertical-align: middle;
+}
 .header h1 {
   margin: 0;
   font-size: 1.35rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.header-brand {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  opacity: 0.88;
+  margin: 0 0 0.1rem 0;
 }
 
 .subtitle {
   margin: 0;
-  opacity: 0.9;
+  opacity: 0.92;
   font-size: 0.9rem;
 }
 
