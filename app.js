@@ -479,15 +479,30 @@
       col.addEventListener('dragleave', function (e) {
         if (!col.contains(e.relatedTarget)) col.classList.remove('board-col-drag-over');
       });
-      col.addEventListener('drop', function (e) {
+    });
+
+    // Single drop/dragover on the board (only attach once so we don't stack listeners on re-render).
+    // Drop fires on the element under the pointer (often a card or .board-cards), so we resolve the column.
+    if (!boardEl.dataset.boardDropAttached) {
+      boardEl.dataset.boardDropAttached = '1';
+      boardEl.addEventListener('drop', function (e) {
         e.preventDefault();
-        col.classList.remove('board-col-drag-over');
+        const col = e.target.closest('.board-col');
+        if (!col) return;
         const newEstado = col.dataset.estado;
         if (!newEstado || !dragPayloadRef) return;
-        addEventFromBoardMove(dragPayloadRef, newEstado);
-        renderCampaignView();
+        const payload = dragPayloadRef;
+        addEventFromBoardMove(payload, newEstado);
+        // Defer re-render so dragend can fire on the dragged card before we replace the DOM.
+        requestAnimationFrame(function () {
+          renderCampaignView();
+        });
       });
-    });
+      boardEl.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+      });
+    }
   }
 
   function resultadoClass(r) {
